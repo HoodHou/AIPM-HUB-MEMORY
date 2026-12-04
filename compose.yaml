@@ -1,0 +1,19 @@
+name: aipm-memory-local
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aipm_memory
+      POSTGRES_DB: aipm_memory
+      POSTGRES_PASSWORD: ${AIPM_MEMORY_PG_PASSWORD:?start with python -m memory.local}
+    ports:
+      - "127.0.0.1:15433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aipm_memory -d aipm_memory"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:

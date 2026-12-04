@@ -1,0 +1,11 @@
+.venv/
+.local/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.codex/config.toml
+# The skill library the service writes while it runs.
+/skills/
+# Internal planning note; kept out of the public repository.
+/docs/requirements.md

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIPM-MEMORY</title>
+  <link rel="stylesheet" href="/web/app.css" />
+</head>
+<body>
+  <div id="login-view" class="login-shell hidden">
+    <div class="login-card">
+      <h1>AIPM-MEMORY</h1>
+      <label class="field">
+        <span>个人令牌</span>
+        <input id="token-input" type="password" autocomplete="off" />
+      </label>
+      <div class="row">
+        <button id="login-btn" class="btn primary">登录</button>
+      </div>
+      <p id="login-error" class="error hidden"></p>
+    </div>
+  </div>
+
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand">
+        <strong>AIPM-MEMORY</strong>
+      </div>
+      <nav class="tabs" id="nav-tabs">
+        <button data-tab="runs" class="tab active">记录</button>
+        <button data-tab="skills" class="tab">技能</button>
+        <button data-tab="proposals" class="tab">优化提案</button>
+        <button data-tab="members" class="tab">成员</button>
+        <button data-tab="install" class="tab">接入</button>
+      </nav>
+      <div class="userbar">
+        <span id="me-label" class="muted"></span>
+        <button id="pause-btn" class="btn small"></button>
+        <button id="logout-btn" class="btn small ghost">退出</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="tab-runs" class="panel"></section>
+      <section id="tab-skills" class="panel hidden"></section>
+      <section id="tab-proposals" class="panel hidden"></section>
+      <section id="tab-members" class="panel hidden"></section>
+      <section id="tab-install" class="panel hidden"></section>
+    </main>
+  </div>
+
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-backdrop" id="drawer-close"></div>
+    <div class="drawer-body">
+      <div class="drawer-head">
+        <h2 id="drawer-title"></h2>
+        <button id="drawer-x" class="btn small ghost">关闭</button>
+      </div>
+      <div id="drawer-content"></div>
+    </div>
+  </div>
+
+  <div id="ask" class="ask hidden" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+    <div class="ask-card">
+      <h2 id="ask-title"></h2>
+      <div id="ask-fields"></div>
+      <div class="ask-actions">
+        <button id="ask-cancel" class="btn">取消</button>
+        <button id="ask-ok" class="btn primary"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/web/app.js"></script>
+</body>
+</html>
